@@ -1,0 +1,83 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$autoloadPaths = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$loaded = false;
+foreach ($autoloadPaths as $path) {
+    if (file_exists($path)) {
+        require $path;
+        $loaded = true;
+        break;
+    }
+}
+
+if (!$loaded) {
+    fwrite(STDERR, "Unable to load autoloader. Please run 'composer install' first.\n");
+    exit(1);
+}
+
+use Fynn\Fynn;
+
+$options = getopt('', [
+    'file:',
+    'help',
+    'version',
+]);
+
+if (isset($options['help'])) {
+    echo "Fynn Async I/O Library v" . Fynn::version() . "\n\n";
+    echo "Usage:\n";
+    echo "  fynn [options]\n\n";
+    echo "Options:\n";
+    echo "  --file=<file>    PHP script to run\n";
+    echo "  --help           Show this help message\n";
+    echo "  --version        Show version information\n\n";
+    echo "Examples:\n";
+    echo "  fynn --file=server.php\n";
+    exit(0);
+}
+
+if (isset($options['version'])) {
+    echo "Fynn Async I/O Library v" . Fynn::version() . "\n";
+    exit(0);
+}
+
+if (isset($options['file'])) {
+    $file = $options['file'];
+    
+    if (!file_exists($file)) {
+        fwrite(STDERR, "File not found: {$file}\n");
+        exit(1);
+    }
+    
+    require $file;
+} else {
+    $entryPoints = [
+        'app.php',
+        'server.php',
+        'index.php',
+        'main.php',
+        'fynn.php',
+    ];
+    
+    $found = false;
+    foreach ($entryPoints as $entryPoint) {
+        if (file_exists($entryPoint)) {
+            require $entryPoint;
+            $found = true;
+            break;
+        }
+    }
+    
+    if (!$found) {
+        echo "Fynn Async I/O Library v" . Fynn::version() . "\n";
+        echo "Ready. Use --file=<script> to run an application.\n";
+        echo "Or create one of: " . implode(', ', $entryPoints) . "\n";
+    }
+}

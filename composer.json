@@ -1,0 +1,34 @@
+{
+    "name": "fynn/fynn",
+    "description": "High-performance, event-driven asynchronous I/O library for PHP 8.1+",
+    "type": "library",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-sockets": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "vimeo/psalm": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fynn\\": "src/"
+        },
+        "files": [
+            "src/Support/Functions.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fynn\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/fynn"
+    ],
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
